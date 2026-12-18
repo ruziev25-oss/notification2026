@@ -1,0 +1,15 @@
+name: Remind cat food
+on:
+  schedule:
+    - cron: "0 3 * * 6"   # суббота, 09:00 по Бишкеку
+  workflow_dispatch:       # кнопка ручного запуска для теста
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Telegram message
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_TOKEN }}/sendMessage" \
+            -d chat_id="${{ secrets.TELEGRAM_CHAT_ID }}" \
+            -d text="Не забудь купить корм для кота 🐱"
